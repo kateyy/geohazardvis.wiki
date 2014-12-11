@@ -32,7 +32,7 @@ On Windows, you will need to setup some environment variables so that CMake will
 * Run cmake-gui; put your Libzeug-source and -binary dirs into the respective input lines.
 * Click configure; now CMake asks you for a generator:
     * On Linux, use Makefiles
-    * On Windows, you should select "Visual Studio 12 [Win64]" or "Visual Studio 12 2013 [Win64]", depending on your CMake version.
+    * On Windows, you should select "Visual Studio 12 Win64" or "Visual Studio 12 2013 Win64", depending on your CMake version.
 * Now you should get a long list of red marked configuration options (and no errors in the lower output panel).
 * On Windows: Search for CMAKE_INSTALL_PREFIX and set it to your LIBZEUG_DIR
 
