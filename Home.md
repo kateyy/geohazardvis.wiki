@@ -8,7 +8,7 @@ First install the required dependencies:
 * CMake: Download the installer from https://cmake.org/download/
 
 **Debian/Ubuntu**
-* To install the dependencies of GeohazardVis and VTK run: `sudo apt-get install build-essential cmake-qt-gui libfontconfig1-dev libgl1-mesa-dev libglu1-mesa-dev libqt5x11extras5-dev libxt-dev`
+* To install the dependencies of GeohazardVis and VTK run: `sudo apt-get install build-essential cmake-qt-gui libfontconfig1-dev libgl1-mesa-dev libglu1-mesa-dev libqt5svg5-dev libqt5x11extras5-dev libxt-dev`
 
 
 ## Environment Setup
