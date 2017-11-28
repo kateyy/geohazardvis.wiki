@@ -8,7 +8,8 @@ First install the required dependencies:
 * CMake: Download the installer from https://cmake.org/download/
 
 **Debian/Ubuntu**
-* To install the dependencies of GeohazardVis and VTK run: `sudo apt-get install build-essential cmake-qt-gui libfontconfig1-dev libgl1-mesa-dev libglu1-mesa-dev libqt5svg5-dev libqt5x11extras5-dev libxt-dev`
+* To install the dependencies of GeohazardVis and VTK run: `sudo apt-get install build-essential cmake-qt-gui libfontconfig1-dev libgl1-mesa-dev libglu1-mesa-dev libqt5svg5-dev libqt5x11extras5-dev libxt-dev zlib1g-dev libpng-dev`
+* You may skip the following libraries, if you do not use VTK with fontconfig (see below): `libfontconfig1-dev`, `zlib1g-dev`, `libpng-dev`
 
 
 ## Environment Setup
@@ -23,7 +24,9 @@ On Windows, you will need to setup some environment variables so that CMake is a
 * Now we setup a VTK build with modules needed for the project:
     * _Windows with Visual Studio 2015 or 2017:_ `cmake -C [your_geohazardvis_source_dir]\setup_build\VTK_CMake_init_MSVC2015.txt -G "Visual Studio 15 2017 Win64" [path_to_your_VTK_source_dir]` (or with `-G "Visual Studio 14 2015 Win64"`)
     * _Linux:_ `cmake -C [path_to_your_geohazardvis_source_dir]/setup_build/VTK_CMake_init_Linux.txt [path_to_your_VTK_source_dir]`
-    * If you use a different compiler of environment, you might try the `VTK_CMake_init_Linux.txt` initialization file or manually configure your VTK build.
+        * If you have problems linking zlib or libpng, DISABLE the following _advanced_ options in the VTK CMake configuration: `Module_vtkRenderingFreeTypeFontConfig`, `VTK_USE_SYSTEM_PNG`, `VTK_USE_SYSTEM_ZLIB`. The reason is that fontconfig links to the system zlib and png, which might not be compatible with the PNG version that VTK expects.
+        * Note that if you disable fontconfig in VTK, text rendering in visualizations will be limited to ASCII characters. If you really require unicode support, you might compile fontconfig yourself, together with zlib and png versions that are supported by VTK.
+    * If you use a different compiler of environment, you might try the `VTK_CMake_init_generic.txt` initialization file or manually configure your VTK build.
 * Make sure to use the same CMake build type in VTK and Geohazardvis:
     * Available build types are: Debug (default), Release, RelWithDebInfo, MinSizeRel
     * In Visual Studio, you can compile VTK (and Geohazardvis) with all build types in one CMake build setup: In the IDE, select a build type in the toolbar dropdown list and compile the whole solution.
